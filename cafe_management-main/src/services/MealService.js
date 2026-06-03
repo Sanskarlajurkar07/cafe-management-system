@@ -1,17 +1,18 @@
 import axios from "axios";
 import TokenService from "./TokenService";
 
+const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
 
 class MealService{
 
     getAllMeals(){
         TokenService.setTokenInHeader();
-        return axios.get("http://localhost:8088/api/meal/getAllMeals");
+        return axios.get(`${API_BASE_URL}/api/meal/getAllMeals`);
     }
 
     createMeal(fd) {
         TokenService.setTokenInHeader();
-        return axios.post("http://localhost:8088/api/meal/createMeal", fd, {
+        return axios.post(`${API_BASE_URL}/api/meal/createMeal`, fd, {
             headers: {
                 'Content-Type': 'multipart/form-data'
             }
@@ -20,65 +21,65 @@ class MealService{
 
     deleteMeal(mealId){
         TokenService.setTokenInHeader();
-        return axios.put("http://localhost:8088/api/meal/deleteMeal/" + mealId);
+        return axios.put(`${API_BASE_URL}/api/meal/deleteMeal/` + mealId);
     }
 
     getAllMealTypes(){
         TokenService.setTokenInHeader();
-        return axios.get("http://localhost:8088/api/mealType/getAllMealTypes");
+        return axios.get(`${API_BASE_URL}/api/mealType/getAllMealTypes`);
     }
 
     updateMeal(meal){
         TokenService.setTokenInHeader();
-        return axios.put("http://localhost:8088/api/meal/updateMeal", meal);
+        return axios.put(`${API_BASE_URL}/api/meal/updateMeal`, meal);
     }
 
     getMealsByMealTypeId(mealTypeId){
-        return axios.get("http://localhost:8088/api/meal/getMealsByMealTypeId/" + mealTypeId);
+        return axios.get(`${API_BASE_URL}/api/meal/getMealsByMealTypeId/` + mealTypeId);
     }
 
     sendItemsForFinalOrder(itemsFromCartFinalOrder){
         // jedino ako je korisnik ulogovan, stavlja se token u header-u
         TokenService.setTokenInHeader();
-        return axios.post("http://localhost:8088/api/finalOrder/createFinalOrder", itemsFromCartFinalOrder); 
+        return axios.post(`${API_BASE_URL}/api/finalOrder/createFinalOrder`, itemsFromCartFinalOrder); 
     }
 
     getFinalOrderById(finalOrderId){
-        return axios.get("http://localhost:8088/api/finalOrder/getFinalOrderById/" + finalOrderId);
+        return axios.get(`${API_BASE_URL}/api/finalOrder/getFinalOrderById/` + finalOrderId);
     }
 
     getOrderItemsByFinalOrderId(finalOrderId){
-        return axios.get("http://localhost:8088/api/finalOrder/getOrderItemsByFinalOrderId/" + finalOrderId);
+        return axios.get(`${API_BASE_URL}/api/finalOrder/getOrderItemsByFinalOrderId/` + finalOrderId);
     }
 
     getAllActiveFinalOrders(){
         TokenService.setTokenInHeader();
-        return axios.get("http://localhost:8088/api/finalOrder/getAllActiveFinalOrders");
+        return axios.get(`${API_BASE_URL}/api/finalOrder/getAllActiveFinalOrders`);
     }
     
     getAllDeliveredFinalOrders(){
         TokenService.setTokenInHeader();
-        return axios.get("http://localhost:8088/api/finalOrder/getAllDeliveredFinalOrders");
+        return axios.get(`${API_BASE_URL}/api/finalOrder/getAllDeliveredFinalOrders`);
     }
 
     getMyActiveFinalOrders(){
         TokenService.setTokenInHeader();
-        return axios.get("http://localhost:8088/api/finalOrder/getAllMyActiveFinalOrders");
+        return axios.get(`${API_BASE_URL}/api/finalOrder/getAllMyActiveFinalOrders`);
     }
 
     getMyDeliveredFinalOrders(){
         TokenService.setTokenInHeader();
-        return axios.get("http://localhost:8088/api/finalOrder/getAllMyDeliveredFinalOrders");
+        return axios.get(`${API_BASE_URL}/api/finalOrder/getAllMyDeliveredFinalOrders`);
     }
 
    changeFinalOrderStatus(finalOrderWithStatusAndId){
         TokenService.setTokenInHeader();
-        return axios.put("http://localhost:8088/api/finalOrder/changeStatus", finalOrderWithStatusAndId);
+        return axios.put(`${API_BASE_URL}/api/finalOrder/changeStatus`, finalOrderWithStatusAndId);
     }
 
     deleteFinalOrder(finalOrderId){
         TokenService.setTokenInHeader();
-        return axios.delete("http://localhost:8088/api/finalOrder/deleteFinalOrder/" + finalOrderId);
+        return axios.delete(`${API_BASE_URL}/api/finalOrder/deleteFinalOrder/` + finalOrderId);
     }
 
 }

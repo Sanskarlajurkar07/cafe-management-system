@@ -15,8 +15,14 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.password.NoOpPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import com.example.foodorderback.service.CustomUserDetailService;
+
+import java.util.Arrays;
+import java.util.List;
 
 
 @Configuration
@@ -45,20 +51,36 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter{
     public AuthenticationManager authenticationManagerBean() throws Exception {
         return super.authenticationManagerBean();
     }
+
+	@Bean
+	public CorsConfigurationSource corsConfigurationSource() {
+		CorsConfiguration configuration = new CorsConfiguration();
+		configuration.setAllowedOriginPatterns(List.of("*"));
+		configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
+		configuration.setAllowedHeaders(List.of("*"));
+		configuration.setAllowCredentials(true);
+		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+		source.registerCorsConfiguration("/**", configuration);
+		return source;
+	}
 	
 	@Override
-	
     protected void configure(HttpSecurity http) throws Exception {
-		http.cors().disable();
-		http.csrf().disable().authorizeRequests().antMatchers("/api/login", "/api/finalOrder/createFinalOrderNotLoggedIn", "/api/user/registration", "/api/finalOrder/createFinalOrder", "/api/meal/getMealsByMealTypeId/{id}", "/api/finalOrder/getOrderItemsByFinalOrderId/{id}","/api/finalOrder/getFinalOrderById/{id}", "/api/mealType/getAllMealTypes")
-        	.permitAll().antMatchers(HttpMethod.OPTIONS, "/**")
-                .permitAll().anyRequest().authenticated()
+		http.cors().and()
+			.csrf().disable()
+			.authorizeRequests()
+			.antMatchers("/api/login", "/api/finalOrder/createFinalOrderNotLoggedIn",
+				"/api/user/registration", "/api/finalOrder/createFinalOrder",
+				"/api/meal/getMealsByMealTypeId/{id}", "/api/finalOrder/getOrderItemsByFinalOrderId/{id}",
+				"/api/finalOrder/getFinalOrderById/{id}", "/api/mealType/getAllMealTypes")
+        	.permitAll()
+			.antMatchers(HttpMethod.OPTIONS, "/**")
+                .permitAll()
+			.anyRequest().authenticated()
                 .and().exceptionHandling().and().sessionManagement()
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-        http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);;
+        http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
     } 
-    
-	
-	
+    	
 
 }
